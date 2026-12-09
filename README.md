@@ -2,6 +2,8 @@
 
 Talk to **Claude Code** through an **Amazon Echo**, and hand it work by voice.
 
+<p align="center"><img src="docs/poster.png" alt="Owner's manual poster: talk, delegate, hear back, check in" width="540"></p>
+
 > "Alexa, open home agent." — "Hi. What can I do?"
 > "What are my sessions doing?" — "Two are idle. The website refactor finished and is waiting for you."
 > "Start a job: turn last week's meeting notes into a summary." — "I'll summarize last week's notes into one page. Shall I start?"
