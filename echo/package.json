@@ -1,0 +1,9 @@
+{
+  "name": "alexa-claude-code-echo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Lets the bridge make one Echo speak or run a voice command.",
+  "dependencies": {
+    "alexa-remote2": "8.1.1"
+  }
+}

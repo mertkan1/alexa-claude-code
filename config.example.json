@@ -1,0 +1,16 @@
+{
+  "assistant_name": "Claude",
+  "owner_name": "",
+  "language": "English",
+  "invocation_name": "home agent",
+  "skill_ids": ["amzn1.ask.skill.REPLACE-WITH-YOUR-SKILL-ID"],
+  "public_url": "https://your-machine.your-tailnet.ts.net",
+  "claude": "claude",
+  "readable_dirs": ["~/projects"],
+  "quiet_hours": [22, 8],
+  "chat": {"model": "opus", "effort": "medium"},
+  "search": {"model": "sonnet", "effort": "low", "default_location": ""},
+  "jobs": {"workdir": "~/projects", "model": "opus", "effort": "medium", "max_parallel": 3},
+  "voice": {"engine": "alexa"},
+  "echo": {"device": "Kitchen Echo Dot"}
+}

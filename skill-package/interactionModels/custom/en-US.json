@@ -1,0 +1,173 @@
+{
+  "interactionModel": {
+    "languageModel": {
+      "invocationName": "home agent",
+      "intents": [
+        {
+          "name": "ChatIntent",
+          "slots": [
+            {
+              "name": "text",
+              "type": "CATCH_ALL"
+            }
+          ],
+          "samples": [
+            "{text}"
+          ]
+        },
+        {
+          "name": "AMAZON.CancelIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.HelpIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.StopIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.NavigateHomeIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.FallbackIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.PauseIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.ResumeIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.NextIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.PreviousIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.StartOverIntent",
+          "samples": []
+        }
+      ],
+      "types": [
+        {
+          "name": "CATCH_ALL",
+          "values": [
+            {
+              "name": {
+                "value": "what are my sessions doing"
+              }
+            },
+            {
+              "name": {
+                "value": "which sessions are waiting for me"
+              }
+            },
+            {
+              "name": {
+                "value": "read me the last message"
+              }
+            },
+            {
+              "name": {
+                "value": "start a new job and write the report"
+              }
+            },
+            {
+              "name": {
+                "value": "check the status of the website project"
+              }
+            },
+            {
+              "name": {
+                "value": "what did the last job say"
+              }
+            },
+            {
+              "name": {
+                "value": "yes start it"
+              }
+            },
+            {
+              "name": {
+                "value": "no cancel that"
+              }
+            },
+            {
+              "name": {
+                "value": "continue the last job and make it shorter"
+              }
+            },
+            {
+              "name": {
+                "value": "stop the job"
+              }
+            },
+            {
+              "name": {
+                "value": "play the birthday song"
+              }
+            },
+            {
+              "name": {
+                "value": "play white noise"
+              }
+            },
+            {
+              "name": {
+                "value": "what is the weather tomorrow"
+              }
+            },
+            {
+              "name": {
+                "value": "what is in the news today"
+              }
+            },
+            {
+              "name": {
+                "value": "remember that i prefer short answers"
+              }
+            },
+            {
+              "name": {
+                "value": "turn off notifications"
+              }
+            },
+            {
+              "name": {
+                "value": "make a song about our cat and tell me when it is done"
+              }
+            },
+            {
+              "name": {
+                "value": "yes"
+              }
+            },
+            {
+              "name": {
+                "value": "no"
+              }
+            },
+            {
+              "name": {
+                "value": "okay"
+              }
+            },
+            {
+              "name": {
+                "value": "thank you"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

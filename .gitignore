@@ -1,0 +1,10 @@
+# Your settings and everything the bridge writes: conversations, memory, jobs, logs, tokens
+config.json
+state/
+echo/auth/
+echo/node_modules/
+# Your audio files
+media/**/*.mp3
+__pycache__/
+.pytest_cache/
+*.tmp
