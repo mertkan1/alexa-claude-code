@@ -4,8 +4,11 @@ Alexa skills cannot start talking on their own, so this uses echo/echo.js (the a
 in with your Amazon account) to send the Echo a "speak" or a voice command. It also serves a local-only port
 for the MCP tool server and for scripts that want to announce something (scripts/announce.py).
 """
+import hmac
 import json
 import logging
+import os
+import secrets
 import subprocess
 import threading
 import time
@@ -25,6 +28,15 @@ class Notifier:
     def __init__(self, conf, voice):
         self.conf, self.voice = conf, voice
         self.lock = threading.Lock()
+        # A new secret on every start. Only processes on this computer that can read the state folder know it:
+        # the MCP tool server gets it in its environment, scripts/announce.py reads the file.
+        self.token = secrets.token_urlsafe(32)
+        self.token_file = conf["state"] / "tools_token"
+        self.token_file.write_text(self.token, encoding="ascii")
+        try:
+            os.chmod(self.token_file, 0o600)
+        except OSError:
+            pass
 
     def say(self, text, force=False, limit=600):
         text = " ".join(str(text).split())[:limit]
@@ -62,14 +74,17 @@ class Notifier:
 
     def serve(self, tool):
         notifier, port = self, self.conf["tools_port"]
+        hosts = {f"127.0.0.1:{port}", f"localhost:{port}"}
 
         class Handler(BaseHTTPRequestHandler):
             def log_message(self, *a):
                 pass
 
             def do_POST(self):
-                # The custom header stops a web page in your browser from using this port.
-                if self.path not in ("/announce", "/tool") or self.headers.get("X-Alexa-Claude") != "1":
+                # The secret stops other users and web pages; the Host check also stops DNS rebinding.
+                given = self.headers.get("X-Alexa-Claude-Token", "")
+                if (self.path not in ("/announce", "/tool") or self.headers.get("Host") not in hosts
+                        or not hmac.compare_digest(given.encode(), notifier.token.encode())):
                     self.send_error(403)
                     return
                 try:
@@ -90,5 +105,6 @@ class Notifier:
                 self.wfile.write(data)
 
         server = ThreadingHTTPServer(("127.0.0.1", port), Handler)
+        hosts.update({f"127.0.0.1:{server.server_port}", f"localhost:{server.server_port}"})
         threading.Thread(target=server.serve_forever, daemon=True).start()
         return server

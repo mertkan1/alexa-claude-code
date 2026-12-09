@@ -9,6 +9,7 @@ import sys
 import urllib.request
 
 PORT = int(os.environ.get("ALEXA_CLAUDE_TOOLS_PORT", "8796"))
+TOKEN = os.environ.get("ALEXA_CLAUDE_TOOLS_TOKEN", "")
 S = {"type": "string"}
 B = {"type": "boolean"}
 TOOLS = {
@@ -32,7 +33,7 @@ TOOLS = {
 
 def call(name, args):
     req = urllib.request.Request(f"http://127.0.0.1:{PORT}/tool", json.dumps({"name": name, "args": args}).encode(),
-                                 {"Content-Type": "application/json", "X-Alexa-Claude": "1"})
+                                 {"Content-Type": "application/json", "X-Alexa-Claude-Token": TOKEN})
     return json.load(urllib.request.urlopen(req, timeout=150))["result"]
 
 

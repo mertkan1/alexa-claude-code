@@ -80,7 +80,8 @@ class Persona:
         c = self.conf
         mcp = {"mcpServers": {"bridge": {"command": sys.executable.replace("pythonw", "python"),
                                          "args": [str(ROOT / "alexa_claude" / "tools_mcp.py")],
-                                         "env": {"ALEXA_CLAUDE_TOOLS_PORT": str(c["tools_port"])}}}}
+                                         "env": {"ALEXA_CLAUDE_TOOLS_PORT": str(c["tools_port"]),
+                                                 "ALEXA_CLAUDE_TOOLS_TOKEN": read_text(c["state"] / "tools_token")}}}}
         dirs = [str(path(d)) for d in c["readable_dirs"]]
         args = ["--strict-mcp-config", "--mcp-config", json.dumps(mcp), "--permission-mode", "dontAsk"]
         if not dirs:
