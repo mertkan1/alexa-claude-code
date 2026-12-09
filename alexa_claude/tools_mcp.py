@@ -9,7 +9,8 @@ import sys
 import urllib.request
 
 PORT = int(os.environ.get("ALEXA_CLAUDE_TOOLS_PORT", "8796"))
-TOKEN = os.environ.get("ALEXA_CLAUDE_TOOLS_TOKEN", "")
+# Only the path travels on the command line; the secret stays in the bridge's private state folder.
+TOKEN_FILE = os.environ.get("ALEXA_CLAUDE_TOOLS_TOKEN_FILE", "")
 S = {"type": "string"}
 B = {"type": "boolean"}
 TOOLS = {
@@ -31,9 +32,14 @@ TOOLS = {
 }
 
 
+def token():
+    with open(TOKEN_FILE, encoding="ascii") as f:  # read per call: the bridge writes a new secret on every start
+        return f.read().strip()
+
+
 def call(name, args):
     req = urllib.request.Request(f"http://127.0.0.1:{PORT}/tool", json.dumps({"name": name, "args": args}).encode(),
-                                 {"Content-Type": "application/json", "X-Alexa-Claude-Token": TOKEN})
+                                 {"Content-Type": "application/json", "X-Alexa-Claude-Token": token()})
     return json.load(urllib.request.urlopen(req, timeout=150))["result"]
 
 
